@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="WACS Gear">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<title>WACS Gear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#F6F7F9; --card:#FFFFFF; --ink:#14181F; --ink2:#3D4654; --muted:#5B6472; --line:#DDE1E8; --line2:#E8EBF0;
+  --tile:#E3E7EE; --blue:#1F5FD1; --blue-d:#17489E; --warn-bg:#FBE6D6; --warn:#8F3A06; --ok-bg:#DDF3E4; --ok:#14612F;
+  --head:'Space Grotesk', Inter, system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter, system-ui, -apple-system, sans-serif;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;overscroll-behavior:none}
+button{font-family:inherit;cursor:pointer;color:inherit}
+input{-webkit-user-select:text;user-select:text}
+#app{height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{height:76px;flex-shrink:0;padding:0 32px;display:flex;align-items:center;justify-content:space-between;background:var(--card);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:14px}
+.brand .t{font-family:var(--head);font-weight:700;font-size:26px;letter-spacing:-.01em}
+.brand .s{font-size:15px;color:var(--muted)}
+.seg{display:flex;gap:6px;padding:5px;background:#EDF0F4;border-radius:12px}
+.seg button{min-height:44px;padding:0 20px;border:none;border-radius:9px;background:transparent;color:var(--ink2);font-size:16px;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(20,24,31,.12)}
+.body{flex:1;display:flex;gap:28px;padding:28px 32px;min-height:0}
+main{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}
+aside{width:340px;flex-shrink:0;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:10px;min-height:0}
+h1{margin:0;font-family:var(--head);font-size:34px;font-weight:700;letter-spacing:-.015em;line-height:1.15}
+.sub{margin:6px 0 0;font-size:17px;color:var(--muted)}
+.grid{margin-top:20px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;overflow-y:auto;padding-bottom:8px;align-content:start;flex:1;min-height:0}
+.tile{position:relative;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.tile:active{transform:scale(.97)}
+.ph{aspect-ratio:4/5;width:100%;background:var(--tile);display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:34px;font-weight:700;color:#6A7482;background-size:cover;background-position:center 20%}
+.tile .nm{padding:8px 10px 10px;font-size:16px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{position:absolute;top:7px;right:7px;padding:4px 9px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:600}
+.add{min-height:180px;border:2px dashed #8A93A1;border-radius:14px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;text-align:center}
+.add .a1{font-size:16px;font-weight:600}.add .a2{font-size:13px;color:var(--muted)}
+.empty{margin-top:24px;font-size:18px;color:var(--muted)}
+.btn{min-height:60px;padding:0 26px;border:2px solid #C9CFD9;border-radius:14px;background:var(--card);font-size:18px;font-weight:600}
+.btn.primary{border-color:var(--blue);background:var(--blue);color:#fff;font-weight:700;font-size:19px}
+.btn.primary:disabled{opacity:.35}
+.row{display:flex;gap:12px;align-items:center}
+.who{display:flex;align-items:center;gap:20px}
+.who .ph{width:96px;aspect-ratio:auto;height:120px;border-radius:14px;flex-shrink:0;font-size:32px}
+.scanbox{flex:1;min-height:0;margin:20px 0 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px 18px;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+.waiting{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--muted);font-size:19px;font-weight:500}
+.it{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:12px;background:#F1F4F8}
+.it .l{font-size:20px;font-weight:600}.it .k{font-size:14px;color:var(--muted)}
+.it .k.warn{color:var(--warn);font-weight:600}
+.it button{min-height:44px;padding:0 16px;border:1px solid #C9CFD9;border-radius:10px;background:#fff;color:var(--ink2);font-size:15px;font-weight:600}
+.due{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.due .lab{font-size:16px;font-weight:600;color:var(--ink2);margin-right:4px}
+.due button{min-height:52px;padding:4px 16px;border:2px solid #C9CFD9;border-radius:12px;background:#fff;font-size:16px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.due button small{font-size:12px;font-weight:500;color:var(--muted)}
+.due button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+.due button[aria-pressed="true"] small{color:#C9CFD9}
+.due button:disabled{opacity:.35}
+.due input{min-height:52px;padding:0 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-family:inherit;font-size:16px;font-weight:600;color:var(--ink)}
+.actions{display:flex;justify-content:flex-end;gap:12px;margin-top:16px}
+.done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center}
+.done p{margin:0;max-width:580px;font-size:21px;line-height:1.4;color:var(--ink2)}
+.done .by{font-size:18px;font-weight:600;color:var(--ink)}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:15px;font-weight:600;color:var(--ink2)}
+.field input{min-height:56px;padding:0 16px;border:2px solid #C9CFD9;border-radius:12px;background:#fff;font-family:inherit;font-size:19px;color:var(--ink)}
+.field input:focus{outline:none;border-color:var(--blue)}
+.outhead{display:flex;align-items:baseline;justify-content:space-between}
+.outhead h2{margin:0;font-family:var(--head);font-size:21px;font-weight:700}
+.outhead div{font-size:15px;font-weight:600;color:var(--muted)}
+.outlist{flex:1;min-height:0;overflow-y:auto}
+.o{padding:11px 0;border-top:1px solid var(--line2);display:flex;flex-direction:column;gap:3px}
+.o .a{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.o .i{font-size:17px;font-weight:600}
+.o .w{font-size:15px;color:var(--ink2)}
+.o .t{font-size:14px;color:var(--muted)}
+.pill{padding:3px 9px;border-radius:999px;background:var(--warn-bg);color:var(--warn);font-size:13px;font-weight:700;white-space:nowrap}
+.none{padding:14px 0;border-top:1px solid var(--line2);color:var(--muted);font-size:15px}
+.foot{padding-top:12px;border-top:1px solid var(--line2);font-size:14px;line-height:1.45;color:var(--muted)}
+.sync{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:13px}
+.dot{width:9px;height:9px;border-radius:50%;background:#2E9E5B}
+.dot.wait{background:#D08A1E}.dot.off{background:#C2412D}
+.toast{position:fixed;left:50%;top:92px;transform:translateX(-50%) translateY(-16px);opacity:0;transition:all .2s;max-width:760px;padding:16px 24px;border-radius:14px;background:var(--ink);color:#fff;font-size:19px;font-weight:600;box-shadow:0 12px 40px rgba(20,24,31,.3);z-index:50;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.good{background:var(--ok)}.toast.bad{background:#9C2B19}
+.veil{position:fixed;inset:0;background:rgba(20,24,31,.55);display:flex;align-items:center;justify-content:center;z-index:40}
+.dlg{width:460px;padding:32px;border-radius:20px;background:#fff;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px rgba(20,24,31,.3)}
+.dlg h2{margin:0;font-family:var(--head);font-size:28px;font-weight:700;letter-spacing:-.01em}
+.dlg p{margin:0;font-size:17px;line-height:1.4;color:var(--ink2)}
+.dlg .code{min-height:64px;padding:0 16px;border:2px solid var(--ink);border-radius:12px;font-family:inherit;font-size:28px;letter-spacing:.4em;text-align:center}
+.dlg .err{color:#9C2B19;font-weight:600;font-size:16px;min-height:20px}
+.setup{margin:auto;max-width:620px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+.admin .r{display:flex;justify-content:space-between;font-size:15px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+var VERSION = '1.0 (11/30/26)';
+var LS = 'wacsgear.';
+var GROUPS = [{id:'Days 1 & 3',label:'Days 1 & 3'},{id:'Days 2 & 4',label:'Days 2 & 4'},{id:'Non-WACS',label:'Non-WACS'}];
+// 2026-27 Alden HS regular-day blocks (minutes after midnight)
+var BLOCKS = [[8*60+55,10*60+10],[10*60+15,11*60+35],[11*60+40,13*60+35],[13*60+40,14*60+15],[14*60+20,15*60+35]];
+var DAY_END = 15*60+35;
+
+// ---------- storage ----------
+function load(k, d){ try{ var v = localStorage.getItem(LS+k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } }
+function save(k, v){ try{ localStorage.setItem(LS+k, JSON.stringify(v)); }catch(e){ console.warn('save failed', k, e); } }
+
+// One-time setup arrives in the URL hash: #setup=<base64url JSON {s: syncUrl, p: photoUrl}>
+(function readSetup(){
+  var m = location.hash.match(/setup=([A-Za-z0-9_\-]+)/);
+  if(!m) return;
+  try{
+    var b = m[1].replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4) b+='=';
+    var cfg = JSON.parse(atob(b));
+    if(cfg.s) save('syncUrl', cfg.s);
+    if(cfg.p) save('photoUrl', cfg.p);
+  }catch(e){ console.warn('bad setup link'); }
+})();
+
+var S = {
+  syncUrl: load('syncUrl',''), photoUrl: load('photoUrl',''),
+  students: load('students',[]), equipment: load('equipment',[]), open: load('open',[]),
+  queue: load('queue',[]), photos: load('photos',{}), lastSync: load('lastSync',0), offline:false,
+  group: load('group','Days 2 & 4'),
+  screen: 'home', person: null, scanned: [], due: 'End of day', dueDate: '',
+  newFirst:'', newLast:'', codeOpen:false, code:'', codeErr:'', codeBusy:false,
+  admin:false, syncing:false, doneInfo:null
+};
+
+// ---------- time ----------
+function excelSerial(d){ return (Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours(),d.getMinutes(),d.getSeconds()) - Date.UTC(1899,11,30)) / 86400000; }
+function fromSerial(n){ if(!n) return null; var u = new Date(Math.round(n*86400000) + Date.UTC(1899,11,30)); return new Date(u.getUTCFullYear(),u.getUTCMonth(),u.getUTCDate(),u.getUTCHours(),u.getUTCMinutes()); }
+function atMin(base, mins){ var d = new Date(base.getFullYear(),base.getMonth(),base.getDate()); d.setMinutes(mins); return d; }
+function nextSchoolDay(d){ var n = new Date(d.getFullYear(),d.getMonth(),d.getDate()+1); while(n.getDay()===0||n.getDay()===6) n.setDate(n.getDate()+1); return n; }
+function fmtTime(d){ return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); }
+function sameDay(a,b){ return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate(); }
+function fmtWhen(d){
+  var now = new Date();
+  if(sameDay(d,now)) return fmtTime(d);
+  var y = new Date(now.getFullYear(),now.getMonth(),now.getDate()-1);
+  if(sameDay(d,y)) return 'yesterday, '+fmtTime(d);
+  return d.toLocaleDateString('en-US',{weekday:'short',month:'numeric',day:'numeric'})+', '+fmtTime(d);
+}
+function ymd(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function dueOptions(){
+  var now = new Date(), m = now.getHours()*60+now.getMinutes();
+  var afterSchool = m >= DAY_END;
+  var blockEnd = null;
+  if(!afterSchool){ for(var i=0;i<BLOCKS.length;i++){ if(m < BLOCKS[i][1]){ blockEnd = BLOCKS[i][1]; break; } } }
+  var weekend = now.getDay()===0||now.getDay()===6;
+  var tmr = nextSchoolDay(now);
+  return [
+    {label:'This block', at: blockEnd&&!weekend ? atMin(now,blockEnd) : null},
+    {label:'End of day', at: !afterSchool&&!weekend ? atMin(now,DAY_END) : null},
+    {label:'Tomorrow', at: atMin(tmr,DAY_END), small: tmr.getDay()===1&&now.getDay()!==0 ? 'Monday' : null},
+    {label:'Pick a date', at: S.dueDate ? atMin(new Date(S.dueDate+'T12:00'),DAY_END) : null, pick:true}
+  ];
+}
+function currentDue(){
+  var opts = dueOptions();
+  for(var i=0;i<opts.length;i++) if(opts[i].label===S.due) return opts[i];
+  return opts[2];
+}
+function dueText(choice, at){
+  if(!at) return choice;
+  if(choice==='This block') return 'this block ('+fmtTime(at)+')';
+  if(choice==='End of day') return 'end of day ('+fmtTime(at)+')';
+  if(choice==='Tomorrow') return sameDay(at, new Date(new Date().getTime()+86400000)) ? 'tomorrow' : at.toLocaleDateString('en-US',{weekday:'long'});
+  return at.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+}
+
+// ---------- derived state ----------
+function studentById(id){ for(var i=0;i<S.students.length;i++) if(S.students[i].id===id) return S.students[i]; return null; }
+function itemByBarcode(code){ var c = String(code).trim().toLowerCase(); for(var i=0;i<S.equipment.length;i++) if(S.equipment[i].barcode.toLowerCase()===c) return S.equipment[i]; return null; }
+function openNow(){
+  // Server's open list with not-yet-synced actions applied on top
+  var list = S.open.slice();
+  S.queue.forEach(function(op){
+    if(op.type==='checkout'){
+      list = list.filter(function(o){ return o.barcode.toLowerCase()!==op.barcode.toLowerCase(); });
+      var st = studentById(op.studentId), it = itemByBarcode(op.barcode);
+      list.push({logId:op.id, barcode:op.barcode, item: it?it.item:op.barcode, studentId:op.studentId, student: st?st.name:'', outAt:op.outAt, dueChoice:op.dueChoice, dueBy:op.dueBy});
+    } else if(op.type==='return'){
+      list = list.filter(function(o){ return o.barcode.toLowerCase()!==op.barcode.toLowerCase(); });
+    }
+  });
+  return list;
+}
+function openFor(barcode){ var c=barcode.toLowerCase(), l=openNow(); for(var i=0;i<l.length;i++) if(l[i].barcode.toLowerCase()===c) return l[i]; return null; }
+function initials(p){ return ((p.first||'').charAt(0)+(p.last||'').charAt(0)).toUpperCase(); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function photoStyle(p){ var u = p && p.photo && S.photos[p.photo]; return u ? ' style="background-image:url('+u+')"' : ''; }
+function photoInner(p){ return p && p.photo && S.photos[p.photo] ? '' : esc(initials(p||{})); }
+
+// ---------- render ----------
+var app = document.getElementById('app');
+function render(){
+  if(!S.syncUrl){ app.innerHTML = renderSetup(); return; }
+  var html = '<header><div class="brand" id="brand"><div class="t">WACS Gear</div><div class="s">Room 126 studio</div></div>';
+  html += '<div class="seg" role="group" aria-label="Class">';
+  GROUPS.forEach(function(g){ html += '<button type="button" data-act="group" data-v="'+esc(g.id)+'" aria-pressed="'+(S.group===g.id)+'">'+esc(g.label)+'</button>'; });
+  html += '</div></header><div class="body"><main>';
+  if(S.screen==='home') html += renderHome();
+  else if(S.screen==='add') html += renderAdd();
+  else if(S.screen==='scan') html += renderScan();
+  else if(S.screen==='done') html += renderDone();
+  html += '</main>'+renderAside()+'</div>';
+  if(S.codeOpen) html += renderCode();
+  if(S.admin) html += renderAdmin();
+  var keepFocus = document.activeElement && document.activeElement.id;
+  var selStart = document.activeElement && document.activeElement.selectionStart;
+  app.innerHTML = html;
+  if(keepFocus){ var el = document.getElementById(keepFocus); if(el){ el.focus(); try{ el.setSelectionRange(selStart,selStart); }catch(e){} } }
+}
+function renderSetup(){
+  return '<div class="setup"><h1>WACS Gear isn\'t set up on this iPad yet.</h1><p class="sub">Open the setup link from Mr. D. in Safari, then use Share › Add to Home Screen.</p></div>';
+}
+function renderHome(){
+  var guest = S.group==='Non-WACS';
+  var h = '<h1>'+(guest?'Not in WACS? Tap your name.':'Taking gear? Tap your face.')+'</h1><p class="sub">Bringing gear back? Just scan it. No tapping needed.</p>';
+  var counts = {}; openNow().forEach(function(o){ counts[o.studentId]=(counts[o.studentId]||0)+1; });
+  var people = S.students.filter(function(p){ return p.group===S.group; }).sort(function(a,b){ return a.name.localeCompare(b.name); });
+  h += '<div class="grid">';
+  people.forEach(function(p){
+    h += '<button type="button" class="tile" data-act="pick" data-v="'+esc(p.id)+'"><div class="ph"'+photoStyle(p)+'>'+photoInner(p)+'</div><div class="nm">'+esc(p.name)+'</div>'+(counts[p.id]?'<div class="badge">'+counts[p.id]+' out</div>':'')+'</button>';
+  });
+  if(guest) h += '<button type="button" class="add" data-act="startAdd"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#14181F" stroke-width="3.5" stroke-linecap="round"><path d="M20 8v24M8 20h24"/></svg><div class="a1">Add your name</div><div class="a2">Needs Mr. D.\'s code</div></button>';
+  h += '</div>';
+  if(!people.length && !guest) h += '<p class="empty">'+(S.students.length?'No one in this group yet.':'Loading the roster…')+'</p>';
+  return h;
+}
+function renderAdd(){
+  return '<div style="display:flex;flex-direction:column;gap:24px;max-width:620px"><div><h1>Add a non-WACS student</h1><p class="sub">Type your name, then tap Next. Mr. D. approves on the next step.</p></div>'+
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div class="field"><label for="g-first">First name</label><input id="g-first" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" value="'+esc(S.newFirst)+'"></div>'+
+  '<div class="field"><label for="g-last">Last name</label><input id="g-last" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" value="'+esc(S.newLast)+'"></div></div>'+
+  '<div class="row"><button type="button" class="btn" data-act="home">Cancel</button><button type="button" class="btn primary" data-act="openCode" '+(S.newFirst.trim()&&S.newLast.trim()?'':'disabled')+'>Next</button></div></div>';
+}
+function renderScan(){
+  var p = S.person, n = S.scanned.length;
+  var h = '<div class="who"><div class="ph"'+photoStyle(p)+'>'+photoInner(p)+'</div><div><h1>'+esc(p.first)+', scan what you\'re taking.</h1><p class="sub">Scan each barcode. Items show up below as you go.</p></div></div>';
+  h += '<div class="scanbox">';
+  if(!n) h += '<div class="waiting"><svg aria-hidden="true" width="72" height="48" viewBox="0 0 72 48" fill="none" stroke="#5B6472" stroke-width="3" stroke-linecap="round"><path d="M6 6v36M14 6v36M22 6v26M30 6v36M36 6v26M44 6v36M52 6v26M58 6v36M66 6v36"/></svg>Waiting for a scan</div>';
+  S.scanned.forEach(function(it,i){
+    var k = it.from ? '<div class="k warn">Was signed out to '+esc(it.from.replace(/\.$/,''))+'. It moves to you.</div>' : '<div class="k">'+esc(it.type||'')+'</div>';
+    h += '<div class="it"><div><div class="l">'+esc(it.item)+'</div>'+k+'</div><button type="button" data-act="unscan" data-v="'+i+'">Remove</button></div>';
+  });
+  h += '</div><div class="due"><div class="lab">Back by</div>';
+  dueOptions().forEach(function(o){
+    var sel = S.due===o.label, dis = !o.pick && !o.at;
+    var small = o.pick ? '' : (o.at ? '<small>'+(o.label==='Tomorrow'? (o.small||o.at.toLocaleDateString('en-US',{weekday:'short'})) : fmtTime(o.at))+'</small>' : '<small>—</small>');
+    h += '<button type="button" data-act="due" data-v="'+esc(o.label)+'" aria-pressed="'+sel+'" '+(dis?'disabled':'')+'>'+esc(o.label)+small+'</button>';
+  });
+  if(S.due==='Pick a date') h += '<input type="date" id="due-date" aria-label="Return date" min="'+ymd(nextSchoolDay(new Date()))+'" value="'+esc(S.dueDate)+'">';
+  h += '</div>';
+  var cur = currentDue(), ok = n>0 && cur && cur.at;
+  h += '<div class="actions"><button type="button" class="btn" data-act="home">Cancel</button><button type="button" class="btn primary" data-act="finish" '+(ok?'':'disabled')+'>'+(n===1?'Sign out 1 item':'Sign out '+(n||'')+' items').replace('  ',' ')+'</button></div>';
+  return h;
+}
+function renderDone(){
+  var d = S.doneInfo;
+  return '<div class="done"><svg aria-hidden="true" width="84" height="84" viewBox="0 0 84 84" fill="none"><circle cx="42" cy="42" r="39" stroke="#1F5FD1" stroke-width="5"/><path d="M26 43l11 11 21-23" stroke="#1F5FD1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+  '<h1 style="font-size:40px">You\'re set, '+esc(d.first)+'.</h1><p>Signed out: '+esc(d.items.join(', '))+'.</p><p class="by">Back by '+esc(d.due)+'. '+(d.items.length>1?'Scan each one to return it.':'Scan it to return it.')+'</p>'+
+  '<button type="button" class="btn" data-act="home" style="margin-top:8px">Next person</button></div>';
+}
+function renderAside(){
+  var list = openNow().sort(function(a,b){ return (a.dueBy||9e9)-(b.dueBy||9e9); });
+  var now = new Date();
+  var h = '<aside><div class="outhead"><h2>Out right now</h2><div>'+list.length+(list.length===1?' item':' items')+'</div></div><div class="outlist">';
+  if(!list.length) h += '<div class="none">Everything is checked in.</div>';
+  list.forEach(function(o){
+    var out = fromSerial(o.outAt), due = fromSerial(o.dueBy);
+    var over = due && due < now;
+    var dueStr = due ? (o.dueChoice==='This block'||o.dueChoice==='End of day' ? (o.dueChoice==='This block'?'back this block':'back by end of day') : 'back by '+due.toLocaleDateString('en-US',{weekday:'short',month:'numeric',day:'numeric'})) : '';
+    if(due && !sameDay(due, out||now) && (o.dueChoice==='This block'||o.dueChoice==='End of day')) dueStr = 'was due '+fmtWhen(due);
+    h += '<div class="o"><div class="a"><div class="i">'+esc(o.item)+'</div>'+(over?'<div class="pill">Overdue</div>':'')+'</div><div class="w">'+esc(o.student)+'</div><div class="t">Since '+esc(out?fmtWhen(out):'')+(dueStr?', '+esc(dueStr):'')+'</div></div>';
+  });
+  h += '</div><div class="foot">Returns are by scan only. Scan the item\'s barcode to check it back in.'+syncLine()+'</div></aside>';
+  return h;
+}
+function syncLine(){
+  var cls = '', txt;
+  if(S.queue.length){ cls = S.offline ? 'off' : 'wait'; txt = S.queue.length+' waiting to save'+(S.offline?' (no connection)':''); }
+  else if(S.offline){ cls='off'; txt='No connection. Changes will save when it\'s back.'; }
+  else txt = S.lastSync ? 'Saved '+fmtWhen(new Date(S.lastSync)) : 'Connecting…';
+  return '<div class="sync"><span class="dot '+cls+'"></span><span>'+esc(txt)+'</span></div>';
+}
+function renderCode(){
+  return '<div class="veil"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="code-title"><h2 id="code-title">Hand the iPad to Mr. D.</h2>'+
+  '<p>Adding <b style="color:#14181F">'+esc(S.newFirst.trim()+' '+S.newLast.trim())+'</b> to the Non-WACS list.</p>'+
+  '<label for="g-code" style="margin-top:6px;font-size:15px;font-weight:600;color:#3D4654">Approval code</label>'+
+  '<input id="g-code" class="code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="'+esc(S.code)+'">'+
+  '<div class="err">'+esc(S.codeErr)+'</div>'+
+  '<div class="actions" style="margin-top:0"><button type="button" class="btn" data-act="closeCode">Back</button><button type="button" class="btn primary" data-act="approve" '+(S.code.length===4&&!S.codeBusy?'':'disabled')+'>'+(S.codeBusy?'Checking…':'Approve')+'</button></div></div></div>';
+}
+function renderAdmin(){
+  var cached = Object.keys(S.photos).length, want = S.students.filter(function(p){return p.photo;}).length;
+  return '<div class="veil"><div class="dlg admin"><h2>Behind the scenes</h2>'+
+  '<div class="r"><span>Waiting to save</span><b>'+S.queue.length+'</b></div>'+
+  '<div class="r"><span>Last saved</span><b>'+(S.lastSync?fmtWhen(new Date(S.lastSync)):'never')+'</b></div>'+
+  '<div class="r"><span>Photos on this iPad</span><b>'+cached+' of '+want+'</b></div>'+
+  '<div class="r"><span>Students / items</span><b>'+S.students.length+' / '+S.equipment.length+'</b></div>'+
+  '<div class="r"><span>Version</span><b>'+VERSION+'</b></div>'+
+  '<div class="actions" style="flex-wrap:wrap"><button type="button" class="btn" data-act="reloadPhotos">Reload photos</button><button type="button" class="btn" data-act="syncNow">Save now</button><button type="button" class="btn primary" data-act="closeAdmin">Close</button></div></div></div>';
+}
+
+// ---------- toast + sound ----------
+var toastEl = document.getElementById('toast'), toastT;
+function toast(msg, kind){ toastEl.textContent = msg; toastEl.className = 'toast show '+(kind||''); clearTimeout(toastT); toastT = setTimeout(function(){ toastEl.className='toast'; }, 3800); }
+var actx;
+function beep(good){
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = good ? 'sine' : 'square'; o.frequency.value = good ? 1046 : 220;
+    g.gain.setValueAtTime(0.15, actx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + (good?0.15:0.35));
+    o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + (good?0.15:0.35));
+  }catch(e){}
+}
+
+// ---------- actions ----------
+var idleT;
+function touch(){ clearTimeout(idleT); if(S.screen==='scan'||S.screen==='add') idleT = setTimeout(goHome, S.screen==='add'?120000:90000); if(S.screen==='done') idleT = setTimeout(goHome, 9000); }
+function goHome(){ S.screen='home'; S.person=null; S.scanned=[]; S.due='End of day'; S.dueDate=''; S.newFirst=''; S.newLast=''; S.codeOpen=false; S.code=''; S.codeErr=''; render(); touch(); }
+function opId(prefix){ return prefix + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2,6).toUpperCase(); }
+
+app.addEventListener('click', function(e){
+  var b = e.target.closest('[data-act]'); if(!b || b.disabled) return;
+  var act = b.getAttribute('data-act'), v = b.getAttribute('data-v');
+  if(act==='group'){ S.group=v; save('group',v); goHome(); return; }
+  if(act==='pick'){ var p = studentById(v); if(!p) return; S.person=p; S.scanned=[]; S.screen='scan'; var opts=dueOptions(); S.due = opts[1].at ? 'End of day' : 'Tomorrow'; }
+  else if(act==='home') { goHome(); return; }
+  else if(act==='startAdd'){ S.screen='add'; S.newFirst=''; S.newLast=''; }
+  else if(act==='openCode'){ S.codeOpen=true; S.code=''; S.codeErr=''; render(); var c=document.getElementById('g-code'); if(c) c.focus(); touch(); return; }
+  else if(act==='closeCode'){ S.codeOpen=false; S.code=''; S.codeErr=''; }
+  else if(act==='approve'){ approve(); return; }
+  else if(act==='unscan'){ S.scanned.splice(+v,1); }
+  else if(act==='due'){ S.due=v; if(v!=='Pick a date') S.dueDate=''; }
+  else if(act==='finish'){ finish(); return; }
+  else if(act==='closeAdmin'){ S.admin=false; }
+  else if(act==='syncNow'){ sync(true); }
+  else if(act==='reloadPhotos'){ S.photos={}; save('photos',{}); loadPhotos(); }
+  render(); touch();
+});
+app.addEventListener('input', function(e){
+  var t = e.target;
+  if(t.id==='g-first'){ S.newFirst=t.value; refreshNext(); }
+  else if(t.id==='g-last'){ S.newLast=t.value; refreshNext(); }
+  else if(t.id==='g-code'){ var c=t.value.replace(/\D/g,'').slice(0,4); if(c!==t.value) t.value=c; S.code=c; S.codeErr=''; var a=app.querySelector('[data-act="approve"]'); if(a) a.disabled = c.length!==4; var er=app.querySelector('.dlg .err'); if(er) er.textContent=''; }
+  touch();
+});
+app.addEventListener('change', function(e){ if(e.target.id==='due-date'){ S.dueDate=e.target.value; render(); touch(); } });
+function refreshNext(){ var n=app.querySelector('[data-act="openCode"]'); if(n) n.disabled = !(S.newFirst.trim()&&S.newLast.trim()); }
+
+// Long-press the "WACS Gear" title for 3 seconds to open the behind-the-scenes panel
+var lpT;
+app.addEventListener('touchstart', function(e){ if(e.target.closest('#brand')) lpT=setTimeout(function(){ S.admin=true; render(); },3000); }, {passive:true});
+app.addEventListener('touchend', function(){ clearTimeout(lpT); });
+app.addEventListener('mousedown', function(e){ if(e.target.closest('#brand')) lpT=setTimeout(function(){ S.admin=true; render(); },3000); });
+app.addEventListener('mouseup', function(){ clearTimeout(lpT); });
+
+function finish(){
+  var cur = currentDue(); if(!cur || !cur.at || !S.scanned.length) return;
+  var now = new Date();
+  S.scanned.forEach(function(it){
+    S.queue.push({type:'checkout', id:opId('L'), barcode:it.barcode, studentId:S.person.id, outAt:excelSerial(now), dueChoice:S.due, dueBy:excelSerial(cur.at)});
+  });
+  save('queue', S.queue);
+  S.doneInfo = {first:S.person.first, items:S.scanned.map(function(i){return i.item;}), due: dueText(S.due, cur.at)};
+  S.screen='done'; S.scanned=[];
+  beep(true); render(); touch(); sync();
+}
+
+function approve(){
+  var first=S.newFirst.trim(), last=S.newLast.trim();
+  S.codeBusy=true; S.codeErr=''; render();
+  var op = {type:'addStudent', id:opId('A'), first:first, last:last, code:S.code, at:excelSerial(new Date())};
+  post(S.syncUrl, {ops:[op]}).then(function(res){
+    S.codeBusy=false;
+    applyServer(res);
+    var r = (res.results||[]).filter(function(x){return x.id===op.id;})[0];
+    if(!r || !r.ok){ S.codeErr = r&&r.error ? r.error : 'Something went wrong. Try again.'; S.code=''; beep(false); render(); var c=document.getElementById('g-code'); if(c) c.focus(); return; }
+    var p = studentById(r.studentId) || {id:r.studentId, first:first, last:last, name:r.displayName, group:'Non-WACS', photo:''};
+    S.codeOpen=false; S.code=''; S.person=p; S.scanned=[]; S.screen='scan'; S.group='Non-WACS'; save('group','Non-WACS');
+    var opts=dueOptions(); S.due = opts[1].at ? 'End of day' : 'Tomorrow';
+    beep(true); render(); touch();
+  }).catch(function(){
+    S.codeBusy=false; S.codeErr='Can\'t reach the workbook right now. Check the Wi-Fi and try again.'; beep(false); render();
+  });
+}
+
+// ---------- scanner (keyboard-style) ----------
+var buf = '', lastKey = 0;
+document.addEventListener('keydown', function(e){
+  var tag = (e.target && e.target.tagName) || '';
+  if(tag==='INPUT' || tag==='TEXTAREA' || S.codeOpen || S.admin) return;
+  var now = Date.now();
+  if(now - lastKey > 600) buf = '';
+  lastKey = now;
+  if(e.key==='Enter' || e.key==='Tab'){
+    if(buf.trim().length >= 2){ e.preventDefault(); onScan(buf.trim()); }
+    buf=''; return;
+  }
+  if(e.key && e.key.length===1){ buf += e.key; e.preventDefault(); }
+});
+
+function onScan(code){
+  touch();
+  var it = itemByBarcode(code);
+  if(!it){ beep(false); toast('"'+code+'" isn\'t in the gear list. Ask Mr. D.', 'bad'); return; }
+  if(S.screen==='scan'){
+    if(S.scanned.some(function(x){ return x.barcode===it.barcode; })){ toast(it.item+' is already on your list.'); return; }
+    var o = openFor(it.barcode);
+    var from = o && o.studentId!==S.person.id ? o.student : null;
+    if(o && o.studentId===S.person.id){ beep(false); toast(it.item+' is already signed out to you.'); return; }
+    S.scanned.push({barcode:it.barcode, item:it.item, type:it.type, from:from});
+    beep(true); render(); return;
+  }
+  // Anywhere else, a scan is a return
+  var open = openFor(it.barcode);
+  if(!open){ beep(false); toast(it.item+' wasn\'t signed out. Nothing to return.'); return; }
+  S.queue.push({type:'return', id:opId('R'), barcode:it.barcode, inAt:excelSerial(new Date())});
+  save('queue', S.queue);
+  var st = studentById(open.studentId);
+  beep(true); toast(it.item+' is checked back in. Thanks'+(st?', '+st.first:'')+'!', 'good');
+  render(); sync();
+}
+
+// ---------- sync with the workbook ----------
+function post(url, body){
+  return fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body), cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(j){ if(typeof j==='string') j = JSON.parse(j); if(j && j.ok===false && !j.results) throw new Error(j.error||'Server error'); return j; });
+}
+function applyServer(res){
+  if(res.students){ S.students = res.students; save('students', S.students); }
+  if(res.equipment){ S.equipment = res.equipment; save('equipment', S.equipment); }
+  if(res.open){ S.open = res.open; save('open', S.open); }
+  S.lastSync = Date.now(); save('lastSync', S.lastSync); S.offline = false;
+}
+var syncAgain = false;
+function sync(force){
+  if(!S.syncUrl) return;
+  if(S.syncing){ syncAgain = true; return; }
+  S.syncing = true;
+  var sending = S.queue.slice();
+  post(S.syncUrl, {ops: sending}).then(function(res){
+    var done = {}; (res.results||[]).forEach(function(r){ done[r.id]=r; });
+    var problems = (res.results||[]).filter(function(r){ return !r.ok; });
+    S.queue = S.queue.filter(function(op){ return !done[op.id]; });
+    save('queue', S.queue);
+    applyServer(res);
+    if(problems.length){ console.warn('Sync problems', problems); toast('The workbook skipped '+problems.length+' change'+(problems.length>1?'s':'')+': '+problems[0].error, 'bad'); }
+    loadPhotos();
+  }).catch(function(err){
+    console.warn('sync failed', err); S.offline = true;
+  }).then(function(){
+    S.syncing = false;
+    if(S.screen==='home' || S.screen==='done') render();
+    else { var f = app.querySelector('.foot .sync'); if(f) f.outerHTML = syncLine(); }
+    if(syncAgain){ syncAgain=false; setTimeout(sync, 300); }
+  });
+}
+setInterval(function(){ if(S.queue.length || S.screen==='home') sync(); }, 60000);
+setInterval(function(){ if(S.screen==='home') render(); }, 30000); // keep "Overdue" and times fresh
+window.addEventListener('online', function(){ sync(); });
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) sync(); });
+
+// ---------- photos (kept on this iPad only) ----------
+var photoBusy = false;
+function loadPhotos(){
+  if(photoBusy || !S.photoUrl) return;
+  var need = S.students.filter(function(p){ return p.photo && !S.photos[p.photo]; }).map(function(p){ return p.photo; });
+  if(!need.length) return;
+  photoBusy = true;
+  (function next(){
+    var name = need.shift();
+    if(!name){ photoBusy=false; if(S.screen==='home') render(); return; }
+    fetch(S.photoUrl, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name:name}), cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.blob(); })
+      .then(shrink)
+      .then(function(url){ S.photos[name]=url; save('photos', S.photos); if(S.screen==='home' && need.length%4===0) render(); })
+      .catch(function(e){ console.warn('photo failed', name, e); })
+      .then(next);
+  })();
+}
+function shrink(blob){
+  return new Promise(function(resolve, reject){
+    var img = new Image(), u = URL.createObjectURL(blob);
+    img.onload = function(){
+      var w = 240, h = Math.round(img.height * (w / img.width));
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(u); resolve(c.toDataURL('image/jpeg', 0.82));
+    };
+    img.onerror = function(){ URL.revokeObjectURL(u); reject(new Error('not an image')); };
+    img.src = u;
+  });
+}
+
+render(); sync();
+})();
+</script>
+</body>
+</html>
