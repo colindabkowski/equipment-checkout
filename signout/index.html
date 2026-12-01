@@ -113,7 +113,7 @@ h1{margin:0;font-family:var(--head);font-size:30px;font-weight:700;letter-spacin
 <script>
 (function(){
 'use strict';
-var VERSION = '1.1 (11/30/26)';
+var VERSION = '1.2 (11/30/26)';
 var LS = 'wacsgear.';
 var GROUPS = [{id:'Days 1 & 3',label:'Days 1 & 3'},{id:'Days 2 & 4',label:'Days 2 & 4'},{id:'Non-WACS',label:'Non-WACS'}];
 // 2026-27 Alden HS regular-day blocks (minutes after midnight)
@@ -496,12 +496,18 @@ function sync(force){
     if(syncAgain){ syncAgain=false; setTimeout(sync, 300); }
   });
 }
-setInterval(function(){ if(S.queue.length || S.screen==='home') sync(); }, 60000);
+// Microsoft allows 1,600 Run script calls per account per day, so: save right away when something
+// happens, retry unsaved changes every minute, and otherwise refresh every 10 minutes on school days 7:30-4:30.
+function schoolHours(){ var d=new Date(), m=d.getHours()*60+d.getMinutes(); return d.getDay()>0 && d.getDay()<6 && m>=450 && m<=990; }
+setInterval(function(){
+  if(S.queue.length){ sync(); return; }
+  if(S.screen==='home' && schoolHours() && Date.now()-S.lastSync > 10*60000) sync();
+}, 60000);
 setInterval(function(){ if(S.screen==='home') render(); }, 30000); // keep "Overdue" and times fresh
 window.addEventListener('online', function(){ sync(); });
 window.addEventListener('resize', fitGrid);
 window.addEventListener('orientationchange', function(){ setTimeout(fitGrid, 300); });
-document.addEventListener('visibilitychange', function(){ if(!document.hidden) sync(); });
+document.addEventListener('visibilitychange', function(){ if(!document.hidden && (S.queue.length || Date.now()-S.lastSync > 5*60000)) sync(); });
 
 // ---------- photos (kept on this iPad only) ----------
 var photoBusy = false;
