@@ -121,7 +121,7 @@ h1{margin:0;font-family:var(--head);font-size:30px;font-weight:700;letter-spacin
 <script>
 (function(){
 'use strict';
-var VERSION = '1.3 (12/2/26)';
+var VERSION = '1.4 (12/2/26)';
 var MISSING_ID = 'MISSING'; // pseudo-student in tblStudents (Active = No); a Log row signed out to it = item is missing
 var LS = 'wacsgear.';
 var GROUPS = [{id:'Days 1 & 3',label:'Days 1 & 3'},{id:'Days 2 & 4',label:'Days 2 & 4'},{id:'Non-WACS',label:'Non-WACS'}];
@@ -537,6 +537,21 @@ window.addEventListener('online', function(){ sync(); });
 window.addEventListener('resize', fitGrid);
 window.addEventListener('orientationchange', function(){ setTimeout(fitGrid, 300); });
 document.addEventListener('visibilitychange', function(){ if(!document.hidden && (S.queue.length || Date.now()-S.lastSync > 5*60000)) sync(); });
+
+// ---------- self-update ----------
+// The iPad keeps this page open all day, so check for a newer version every 5 minutes and
+// reload while nobody is mid-sign-out. Saved data (queue, roster, photos) survives a reload.
+function checkForUpdate(){
+  if(S.screen!=='home' || S.codeOpen || S.admin || S.markMissing || S.syncing) return;
+  if(Date.now() - load('lastReloadAt',0) < 15*60000) return; // don't loop if the server copy is still cached
+  fetch(location.pathname + '?v=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ return r.ok ? r.text() : ''; })
+    .then(function(t){
+      var m = t.match(/var VERSION = '([^']+)'/);
+      if(m && m[1] !== VERSION && S.screen==='home'){ save('lastReloadAt', Date.now()); location.reload(); }
+    }).catch(function(){});
+}
+setInterval(checkForUpdate, 5*60000);
 
 // ---------- photos (kept on this iPad only) ----------
 var photoBusy = false;
